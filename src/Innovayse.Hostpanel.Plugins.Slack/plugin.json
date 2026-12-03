@@ -15,7 +15,7 @@
   "category": "Notifications",
   "color": "#4A154B",
   "tags": ["slack", "chat", "notifications", "alerts"],
-  "icon": "assets/icon.png",
+  "icon": "assets/icon.svg",
   "entryPoint": "Innovayse.Hostpanel.Plugins.Slack.Application.SlackNotificationPlugin",
   "sdkVersion": "1.0",
   "sdkPackageVersion": "3.19.0",

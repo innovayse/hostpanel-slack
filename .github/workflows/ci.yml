@@ -57,16 +57,11 @@ jobs:
           cp "$PROJECT_DIR/plugin.json" dist/slack/
           cp CHANGELOG.md dist/slack/
           mkdir -p dist/slack/assets
-          cp "$PROJECT_DIR/assets/icon.png" dist/slack/assets/
-          # Listing screenshots are optional until the first ones are made; when the folder holds any, they ship.
-          shots=0
-          if ls screenshots/*.webp >/dev/null 2>&1; then
-            mkdir -p dist/slack/screenshots
-            cp screenshots/*.webp dist/slack/screenshots/
-            shots=$(ls screenshots/*.webp | wc -l)
-          fi
+          cp "$PROJECT_DIR/assets/icon.svg" dist/slack/assets/
+          mkdir -p dist/slack/screenshots
+          cp screenshots/*.webp dist/slack/screenshots/
           count=$(find dist/slack -type f | wc -l)
-          if [ "$count" -ne "$((4 + shots))" ]; then
+          if [ "$count" -ne "$((4 + $(ls screenshots/*.webp | wc -l)))" ]; then
             echo "Expected the assembly, the manifest, the changelog, the icon and the screenshots only, found $count files."
             exit 1
           fi
