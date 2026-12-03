@@ -75,6 +75,22 @@ formatting); the points below could not be confirmed against a live workspace an
   `xoxb-`.
 - Slack recommends at most 4,000 characters for `text`; the plugin cuts the text there.
 
+## Marketplace listing
+
+The cover and three screenshots are in `screenshots/` (1600 by 1000, WebP) and ship in the package; their editable SVG
+sources are in `design/`. They are mockups of this plugin's own Hostpanel settings and message flow. Only generic example
+data is shown.
+
+## Brand assets
+
+The plugin icon, the cover and the screenshots show the official Slack logo, unaltered, as Slack publishes it for the
+press and partners on its own brand page (`https://slack.com/media-kit`; the file is
+`https://salesforce.widencollective.com/c/yn6bxnam`). The icon is that file with only `role="img"` and a `<title>` added to the root. The
+design sources in `design/` use its path data and colors character for character inside a group whose `transform` only
+sets position and size, and the cover and the screenshots are rendered from them at 1600 by 1000. `BrandAssetsTests` pins
+the path data and the colors. The Slack name and logo belong to their owner and are used here only to identify the
+service this plugin connects to; they are not licensed under this repository's license.
+
 ## Layout
 
 See [rules/plugin.md](rules/plugin.md). `src/` holds the plugin in `Domain/`, `Application/` and `Infrastructure/`;

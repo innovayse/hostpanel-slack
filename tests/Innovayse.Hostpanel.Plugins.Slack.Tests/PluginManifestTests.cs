@@ -182,22 +182,36 @@ public sealed class PluginManifestTests
         }
     }
 
-    /// <summary>The icon the manifest names ships beside it and is a square PNG of at least 32 pixels.</summary>
+    /// <summary>The icon the manifest names ships beside it and is a plain SVG with a role and a title.</summary>
     [Fact]
-    public void Manifest_IconIsASquarePngInsideThePackage()
+    public void Manifest_IconIsAPlainSvgInsideThePackage()
     {
         using var manifest = PluginFiles.ReadManifest();
         var icon = manifest.RootElement.GetProperty("icon").GetString();
 
-        Assert.Equal("assets/icon.png", icon);
+        Assert.Equal("assets/icon.svg", icon);
         Assert.Matches("^#[0-9a-fA-F]{6}$", manifest.RootElement.GetProperty("color").GetString());
 
-        var bytes = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, icon!));
-        byte[] signature = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
-        Assert.Equal(signature, bytes[..signature.Length]);
-        var width = System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(bytes.AsSpan(16, 4));
-        var height = System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(bytes.AsSpan(20, 4));
-        Assert.Equal(width, height);
-        Assert.True(width >= 32);
+        // XDocument.Load refuses a DTD by default, so an entity cannot pull in anything external.
+        var root = System.Xml.Linq.XDocument.Load(Path.Combine(AppContext.BaseDirectory, icon!)).Root
+            ?? throw new InvalidOperationException("The icon has no root.");
+        Assert.Equal("svg", root.Name.LocalName);
+        Assert.Equal("http://www.w3.org/2000/svg", root.Name.NamespaceName);
+        Assert.Equal("img", root.Attribute("role")?.Value);
+        Assert.Equal("Slack", root.Elements().Single(element => element.Name.LocalName == "title").Value);
+
+        string[] forbidden = ["script", "foreignObject", "iframe", "object", "embed", "image", "a", "animate", "set"];
+        foreach (var element in root.DescendantsAndSelf())
+        {
+            Assert.DoesNotContain(element.Name.LocalName, forbidden);
+            foreach (var attribute in element.Attributes().Where(a => a.Name.LocalName != "xmlns"))
+            {
+                Assert.False(
+                    attribute.Name.LocalName.StartsWith("on", StringComparison.OrdinalIgnoreCase),
+                    $"Event handler {attribute.Name.LocalName} is not allowed.");
+                Assert.DoesNotContain("javascript:", attribute.Value, StringComparison.OrdinalIgnoreCase);
+                Assert.DoesNotContain("http", attribute.Value, StringComparison.OrdinalIgnoreCase);
+            }
+        }
     }
 }
