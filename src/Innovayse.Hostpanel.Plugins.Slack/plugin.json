@@ -1,0 +1,67 @@
+{
+  "manifestVersion": 2,
+  "id": "slack",
+  "name": "Slack",
+  "version": "1.0.0",
+  "author": "Innovayse",
+  "description": "Slack notification channel for Hostpanel: staff get a message in a Slack channel for the business events chosen in the admin panel, through an incoming webhook or a bot token.",
+  "type": "App",
+  "capabilities": ["endpoints", "notificationChannel"],
+  "api": {
+    "admin": [
+      { "method": "post", "path": "/test" }
+    ]
+  },
+  "category": "Notifications",
+  "color": "#4A154B",
+  "tags": ["slack", "chat", "notifications", "alerts"],
+  "icon": "assets/icon.png",
+  "entryPoint": "Innovayse.Hostpanel.Plugins.Slack.Application.SlackNotificationPlugin",
+  "sdkVersion": "1.0",
+  "sdkPackageVersion": "3.19.0",
+  "license": "Proprietary",
+  "minHostVersion": "0.12.0",
+  "permissions": [],
+  "documentationUrl": "https://github.com/innovayse/hostpanel-slack#readme",
+  "supportUrl": "https://github.com/innovayse/hostpanel-slack/issues",
+  "showInIntegrations": true,
+  "integrationsCategory": "Notifications",
+  "settings": [
+    { "key": "webhook_url", "label": "setting.webhookUrl", "type": "secret", "required": false, "description": "setting.webhookUrl.help", "placeholder": "https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX" },
+    { "key": "bot_token", "label": "setting.botToken", "type": "secret", "required": false, "description": "setting.botToken.help" },
+    { "key": "channel_id", "label": "setting.channelId", "type": "text", "required": false, "description": "setting.channelId.help", "placeholder": "C0123456789" },
+    { "key": "message_template", "label": "setting.messageTemplate", "type": "textarea", "required": false, "default": "{text} {link}", "description": "setting.messageTemplate.help" }
+  ],
+  "locales": {
+    "en": {
+      "setting.webhookUrl": "Incoming webhook address",
+      "setting.webhookUrl.help": "The incoming webhook address of your Slack app, https://hooks.slack.com/services/... It posts to the channel chosen when it was created. Leave blank when a bot token posts. Stored encrypted and never shown again or written to a log.",
+      "setting.botToken": "Bot token",
+      "setting.botToken.help": "Instead of a webhook: the bot token (xoxb-...) of your Slack app, with the chat:write scope. Stored encrypted and never shown again or written to a log.",
+      "setting.channelId": "Channel id",
+      "setting.channelId.help": "With a bot token: the id of the channel to post to, such as C0123456789. Invite the app to the channel first.",
+      "setting.messageTemplate": "Message",
+      "setting.messageTemplate.help": "The text of a message. {text} is the message the panel wrote, {number} the order, invoice or ticket number and {link} the admin panel link. Slack formatting such as *bold* may be used. Blank sends {text} and {link}. Which events are sent is chosen in the admin panel under notification channels."
+    },
+    "ru": {
+      "setting.webhookUrl": "Адрес входящего вебхука",
+      "setting.webhookUrl.help": "Адрес входящего вебхука вашего приложения Slack, https://hooks.slack.com/services/... Публикует в канал, выбранный при его создании. Оставьте пустым, если публикует бот-токен. Хранится в зашифрованном виде, больше не показывается и не пишется в журнал.",
+      "setting.botToken": "Бот-токен",
+      "setting.botToken.help": "Вместо вебхука: бот-токен (xoxb-...) вашего приложения Slack с правом chat:write. Хранится в зашифрованном виде, больше не показывается и не пишется в журнал.",
+      "setting.channelId": "ID канала",
+      "setting.channelId.help": "С бот-токеном: ID канала для публикации, например C0123456789. Сначала пригласите приложение в канал.",
+      "setting.messageTemplate": "Сообщение",
+      "setting.messageTemplate.help": "Текст сообщения. {text} — сообщение, написанное панелью, {number} — номер заказа, счёта или тикета, {link} — ссылка в панель администратора. Можно использовать форматирование Slack, например *жирный*. Пусто: отправляются {text} и {link}. Какие события отправлять, выбирается в панели администратора в разделе каналов уведомлений."
+    },
+    "hy": {
+      "setting.webhookUrl": "Մուտքային webhook-ի հասցե",
+      "setting.webhookUrl.help": "Ձեր Slack հավելվածի մուտքային webhook-ի հասցեն՝ https://hooks.slack.com/services/... Այն հրապարակում է ստեղծելիս ընտրված ալիքում։ Թողեք դատարկ, եթե հրապարակում է բոտի թոքենը։ Պահվում է գաղտնագրված, այլևս չի ցուցադրվում և չի գրվում մատյանում։",
+      "setting.botToken": "Բոտի թոքեն",
+      "setting.botToken.help": "Webhook-ի փոխարեն՝ ձեր Slack հավելվածի բոտի թոքենը (xoxb-...) chat:write իրավունքով։ Պահվում է գաղտնագրված, այլևս չի ցուցադրվում և չի գրվում մատյանում։",
+      "setting.channelId": "Ալիքի ID",
+      "setting.channelId.help": "Բոտի թոքենի դեպքում՝ այն ալիքի ID-ն, որտեղ պետք է հրապարակել, օրինակ՝ C0123456789։ Նախ հրավիրեք հավելվածը ալիք։",
+      "setting.messageTemplate": "Հաղորդագրություն",
+      "setting.messageTemplate.help": "Հաղորդագրության տեքստը։ {text}՝ վահանակի գրած հաղորդագրությունը, {number}՝ պատվերի, հաշվի կամ տոմսի համարը, {link}՝ ադմին վահանակի հղումը։ Կարելի է օգտագործել Slack-ի ձևաչափումը, օրինակ՝ *թավ*։ Դատարկ դեպքում ուղարկվում են {text}-ը և {link}-ը։ Որ իրադարձություններն ուղարկել, ընտրվում է ադմին վահանակի ծանուցումների ալիքների բաժնում։"
+    }
+  }
+}
