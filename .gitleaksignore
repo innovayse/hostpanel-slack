@@ -1,0 +1,4 @@
+# gitleaks false positives, reviewed: test fixtures with synthetic or documented sample values, PEM marker strings, format samples and character alphabets. No live credential.
+bc2e3085fb99deafd1f76a356c1fb78b07443c45:src/Innovayse.Hostpanel.Plugins.Slack/Domain/SlackWebhookUrls.cs:slack-webhook-url:7
+bc2e3085fb99deafd1f76a356c1fb78b07443c45:src/Innovayse.Hostpanel.Plugins.Slack/plugin.json:slack-webhook-url:30
+bc2e3085fb99deafd1f76a356c1fb78b07443c45:tests/Innovayse.Hostpanel.Plugins.Slack.Tests/Support/SlackSamples.cs:slack-bot-token:21
